@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Footer from "../../components/Footer.astro";
+import "../../styles/global.css";
+
+const supportEmail = "canelitagames@gmail.com";
+const emailLink = `mailto:${supportEmail}?subject=${encodeURIComponent("Touch the Apple — iPhone")}`;
+---
+
+<BaseLayout title="Soporte de Touch the Apple" description="Ayuda para Touch the Apple en iPhone." pathname="/touch-the-apple/soporte/">
+  <main class="legal-page" id="contenido">
+    <article class="container legal">
+      <h1>Touch the Apple</h1>
+      <section lang="es" aria-labelledby="soporte">
+        <h2 id="soporte">Soporte para iPhone</h2>
+        <p>Escribe a <a href={emailLink}>{supportEmail}</a>. Incluye el modelo de iPhone, la versión de iOS, la versión del juego y lo que estabas haciendo cuando apareció el problema.</p>
+        <p>Para una compra, indica el nombre del artículo y su fecha aproximada. Conserva el recibo de Apple y evita enviar contraseñas o datos de pago.</p>
+        <p>Puedes jugar la campaña con una partida local. Si tu edición ofrece cuenta de juego, abre Ajustes y entra en Cuenta de juego para vincular o recuperar tu progreso con Game Center. Para recuperar compras en esa edición, usa la misma cuenta del juego y la misma cuenta de Apple con la que compraste, y elige Restaurar compras en la tienda del juego.</p>
+      </section>
+      <section lang="en" aria-labelledby="support">
+        <h2 id="support">iPhone support</h2>
+        <p>Email <a href={emailLink}>{supportEmail}</a>. Include your iPhone model, iOS version, game version and what you were doing when the issue appeared.</p>
+        <p>For a purchase, include the item name and approximate date. Keep your Apple receipt and leave passwords and payment details out of your message.</p>
+        <p>You can play the campaign with a local save. If your edition offers a game account, open Settings and choose Game account to link or recover your progress with Game Center. To recover purchases in that edition, use the same game account and Apple Account you used for the purchase and select Restore purchases in the in-game store.</p>
+      </section>
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>
