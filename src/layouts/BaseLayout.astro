@@ -16,6 +16,7 @@ interface Props {
 	pathname?: string;
 	ogImage?: string;
 	noindex?: boolean;
+	useThirdPartyResources?: boolean;
 	structuredData?: StructuredData;
 	localizedMeta?: Partial<Record<Locale, { title: string; description: string }>>;
 }
@@ -26,6 +27,7 @@ const {
 	pathname = "/",
 	ogImage = brand.logo.social,
 	noindex = false,
+	useThirdPartyResources = true,
 	structuredData,
 	localizedMeta = {},
 } = Astro.props;
@@ -76,9 +78,13 @@ const themeBootConfig = {
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={socialImage.toString()} />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lilita+One&display=swap" rel="stylesheet" />
+		{useThirdPartyResources && (
+			<>
+				<link rel="preconnect" href="https://fonts.googleapis.com" />
+				<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+				<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lilita+One&display=swap" rel="stylesheet" />
+			</>
+		)}
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="canonical" href={canonical.toString()} />
 		<title>{title}</title>
@@ -213,7 +219,7 @@ const themeBootConfig = {
 			})();
 		</script>
 		{
-			adsenseClient && (
+			useThirdPartyResources && adsenseClient && (
 				<script
 					async
 					src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
